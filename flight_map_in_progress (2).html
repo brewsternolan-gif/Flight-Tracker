@@ -665,9 +665,15 @@
 
     // To use this outside this environment on your own site, replace the fallback object
     // with your own Firebase project config from Firebase Console -> Project Settings.
-    const firebaseConfig = typeof __firebase_config !== 'undefined'
-      ? JSON.parse(__firebase_config)
-      : null;
+    const firebaseConfig = {
+      apiKey: "AIzaSyBIipgyy_5PgMfd_3PBMc6Cckt22ffDmco",
+      authDomain: "login-for-flight-map.firebaseapp.com",
+      projectId: "login-for-flight-map",
+      storageBucket: "login-for-flight-map.firebasestorage.app",
+      messagingSenderId: "459933667824",
+      appId: "1:459933667824:web:85f51afa81d8bd4cc70d35",
+      measurementId: "G-057R61N228"
+    };
 
     if (firebaseConfig) {
       app = initializeApp(firebaseConfig);
