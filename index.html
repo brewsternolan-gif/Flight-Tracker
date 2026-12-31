@@ -373,11 +373,6 @@
 
             <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-[11px] font-semibold text-gray-300 mb-1">Duration (hh:mm:ss)</label>
-                <input type="text" id="f-duration-str" placeholder="09:30:00" pattern="\d{1,3}:\d{2}(:\d{2})?" required
-                  class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-white text-xs focus:outline-none focus:border-cyan-400" />
-              </div>
-              <div>
                 <label class="block text-[11px] font-semibold text-gray-300 mb-1">Duration (Hours)</label>
                 <input type="number" id="f-duration-hrs" min="0" step="0.01" placeholder="9.50" required
                   class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-white text-xs focus:outline-none focus:border-cyan-400" />
@@ -550,33 +545,24 @@
       return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
-    function strToHours(str) {
-      const parts = str.trim().split(':').map(Number);
-      if (parts.some(isNaN)) return 0;
-      const h = parts[0] || 0;
-      const m = parts[1] || 0;
-      const s = parts[2] || 0;
-      return Number((h + m / 60 + s / 3600).toFixed(2));
-    }
-
     // =========================================================================
     // 2. PRE-LOADED SAMPLE DATA & LOCALSTORAGE
     // =========================================================================
     const STORAGE_KEY = 'flighty_passport_flights_v1';
 
     const SEED_FLIGHTS = [
-      { id: 's1', date: '2026-08-14', flightNumber: 'AC896', from: 'YYZ', to: 'ATH', distance: 8128, depTime: '19:10', arrTime: '11:40', durationStr: '09:30:00', durationHours: 9.50, airline: 'Air Canada', aircraft: 'Boeing 777-300ER' },
-      { id: 's2', date: '2026-05-03', flightNumber: 'KM102', from: 'MLA', to: 'LHR', distance: 2102, depTime: '08:15', arrTime: '10:40', durationStr: '03:25:00', durationHours: 3.42, airline: 'KM Malta Airlines', aircraft: 'Airbus A320' },
-      { id: 's3', date: '2026-02-19', flightNumber: 'WS425', from: 'YYZ', to: 'YEG', distance: 2689, depTime: '12:00', arrTime: '14:10', durationStr: '04:10:00', durationHours: 4.17, airline: 'WestJet', aircraft: 'Boeing 737-700' },
-      { id: 's4', date: '2025-11-22', flightNumber: 'WS432', from: 'YEG', to: 'YYZ', distance: 2689, depTime: '13:15', arrTime: '18:55', durationStr: '03:40:00', durationHours: 3.67, airline: 'WestJet', aircraft: 'Boeing 737-800' },
-      { id: 's5', date: '2025-09-10', flightNumber: 'AC1204', from: 'YYZ', to: 'BGI', distance: 3910, depTime: '08:30', arrTime: '14:15', durationStr: '05:45:00', durationHours: 5.75, airline: 'Air Canada', aircraft: 'Airbus A321neo' },
-      { id: 's6', date: '2025-06-18', flightNumber: 'LH471', from: 'YYZ', to: 'FRA', distance: 6340, depTime: '17:55', arrTime: '07:45', durationStr: '07:50:00', durationHours: 7.83, airline: 'Lufthansa', aircraft: 'Boeing 787-9' },
-      { id: 's7', date: '2025-03-04', flightNumber: 'QR768', from: 'YUL', to: 'DOH', distance: 10440, depTime: '20:30', arrTime: '16:45', durationStr: '12:15:00', durationHours: 12.25, airline: 'Qatar Airways', aircraft: 'Airbus A350-900' },
-      { id: 's8', date: '2024-12-09', flightNumber: 'SQ24', from: 'DOH', to: 'SIN', distance: 6208, depTime: '01:55', arrTime: '14:50', durationStr: '07:55:00', durationHours: 7.92, airline: 'Singapore Airlines', aircraft: 'Airbus A350-900' },
-      { id: 's9', date: '2024-07-21', flightNumber: 'TS280', from: 'YYZ', to: 'PDL', distance: 4512, depTime: '21:10', arrTime: '06:40', durationStr: '05:30:00', durationHours: 5.50, airline: 'Air Transat', aircraft: 'Airbus A321neo' },
-      { id: 's10', date: '2024-04-12', flightNumber: 'S4321', from: 'PDL', to: 'MAD', distance: 2295, depTime: '10:00', arrTime: '14:50', durationStr: '03:50:00', durationHours: 3.83, airline: 'Azores Airlines', aircraft: 'Airbus A320' },
-      { id: 's11', date: '2023-10-15', flightNumber: 'AA1824', from: 'CLT', to: 'YYZ', distance: 965, depTime: '15:20', arrTime: '17:15', durationStr: '01:55:00', durationHours: 1.92, airline: 'American Airlines', aircraft: 'Boeing 737-800' },
-      { id: 's12', date: '2023-05-27', flightNumber: 'AC418', from: 'YYZ', to: 'YUL', distance: 508, depTime: '14:00', arrTime: '15:20', durationStr: '01:20:00', durationHours: 1.33, airline: 'Air Canada', aircraft: 'Bombardier Dash 8-400' }
+      { id: 's1', date: '2026-08-14', flightNumber: 'AC896', from: 'YYZ', to: 'ATH', distance: 8128, depTime: '19:10', arrTime: '11:40', durationHours: 9.50, airline: 'Air Canada', aircraft: 'Boeing 777-300ER' },
+      { id: 's2', date: '2026-05-03', flightNumber: 'KM102', from: 'MLA', to: 'LHR', distance: 2102, depTime: '08:15', arrTime: '10:40', durationHours: 3.42, airline: 'KM Malta Airlines', aircraft: 'Airbus A320' },
+      { id: 's3', date: '2026-02-19', flightNumber: 'WS425', from: 'YYZ', to: 'YEG', distance: 2689, depTime: '12:00', arrTime: '14:10', durationHours: 4.17, airline: 'WestJet', aircraft: 'Boeing 737-700' },
+      { id: 's4', date: '2025-11-22', flightNumber: 'WS432', from: 'YEG', to: 'YYZ', distance: 2689, depTime: '13:15', arrTime: '18:55', durationHours: 3.67, airline: 'WestJet', aircraft: 'Boeing 737-800' },
+      { id: 's5', date: '2025-09-10', flightNumber: 'AC1204', from: 'YYZ', to: 'BGI', distance: 3910, depTime: '08:30', arrTime: '14:15', durationHours: 5.75, airline: 'Air Canada', aircraft: 'Airbus A321neo' },
+      { id: 's6', date: '2025-06-18', flightNumber: 'LH471', from: 'YYZ', to: 'FRA', distance: 6340, depTime: '17:55', arrTime: '07:45', durationHours: 7.83, airline: 'Lufthansa', aircraft: 'Boeing 787-9' },
+      { id: 's7', date: '2025-03-04', flightNumber: 'QR768', from: 'YUL', to: 'DOH', distance: 10440, depTime: '20:30', arrTime: '16:45', durationHours: 12.25, airline: 'Qatar Airways', aircraft: 'Airbus A350-900' },
+      { id: 's8', date: '2024-12-09', flightNumber: 'SQ24', from: 'DOH', to: 'SIN', distance: 6208, depTime: '01:55', arrTime: '14:50', durationHours: 7.92, airline: 'Singapore Airlines', aircraft: 'Airbus A350-900' },
+      { id: 's9', date: '2024-07-21', flightNumber: 'TS280', from: 'YYZ', to: 'PDL', distance: 4512, depTime: '21:10', arrTime: '06:40', durationHours: 5.50, airline: 'Air Transat', aircraft: 'Airbus A321neo' },
+      { id: 's10', date: '2024-04-12', flightNumber: 'S4321', from: 'PDL', to: 'MAD', distance: 2295, depTime: '10:00', arrTime: '14:50', durationHours: 3.83, airline: 'Azores Airlines', aircraft: 'Airbus A320' },
+      { id: 's11', date: '2023-10-15', flightNumber: 'AA1824', from: 'CLT', to: 'YYZ', distance: 965, depTime: '15:20', arrTime: '17:15', durationHours: 1.92, airline: 'American Airlines', aircraft: 'Boeing 737-800' },
+      { id: 's12', date: '2023-05-27', flightNumber: 'AC418', from: 'YYZ', to: 'YUL', distance: 508, depTime: '14:00', arrTime: '15:20', durationHours: 1.33, airline: 'Air Canada', aircraft: 'Bombardier Dash 8-400' }
     ];
 
     function loadFlights() {
@@ -985,7 +971,7 @@
                   <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-semibold">${f.flightNumber}</span>
                 </div>
                 <p class="text-[11px] text-gray-300 mt-0.5 truncate">${f.airline} • ${f.aircraft}</p>
-                <p class="text-[10px] text-gray-400 mt-0.5">${f.date} • ${Number(f.distance).toLocaleString()} km • ${f.durationStr} (${Number(f.durationHours).toFixed(2)}h)</p>
+                <p class="text-[10px] text-gray-400 mt-0.5">${f.date} • ${Number(f.distance).toLocaleString()} km • ${Number(f.durationHours).toFixed(2)}h</p>
               </div>
               <button onclick="deleteFlight('${f.id}')" title="Delete flight"
                 class="p-2 rounded-lg bg-red-500/15 hover:bg-red-500/30 text-red-300 transition shrink-0">
@@ -1024,7 +1010,6 @@
     const fFrom = document.getElementById('f-from');
     const fTo = document.getElementById('f-to');
     const fDist = document.getElementById('f-distance');
-    const fDurStr = document.getElementById('f-duration-str');
     const fDurHrs = document.getElementById('f-duration-hrs');
 
     function tryAutoDistance() {
@@ -1041,12 +1026,6 @@
 
     fDurHrs.addEventListener('input', () => {
       const val = parseFloat(fDurHrs.value);
-      if (!isNaN(val) && val >= 0) fDurStr.value = hoursToStr(val);
-    });
-
-    fDurStr.addEventListener('change', () => {
-      const hrs = strToHours(fDurStr.value);
-      if (hrs > 0) fDurHrs.value = hrs.toFixed(2);
     });
 
     document.getElementById('add-flight-form').addEventListener('submit', (e) => {
@@ -1060,7 +1039,6 @@
         distance: Number(fDist.value) || 0,
         depTime: document.getElementById('f-dep').value,
         arrTime: document.getElementById('f-arr').value,
-        durationStr: fDurStr.value.trim(),
         durationHours: Number(fDurHrs.value) || 0,
         airline: document.getElementById('f-airline').value.trim(),
         aircraft: document.getElementById('f-aircraft').value.trim()
